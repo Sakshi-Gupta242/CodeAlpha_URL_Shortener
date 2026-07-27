@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "URL Shortener API",
+    "description": "Postman collection for the CodeAlpha Backend Development Internship - Task 1: Simple URL Shortener",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "shortCode",
+      "value": "aZ3kD9x",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Short URL",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"originalUrl\": \"https://www.example.com/some/very/long/path\",\n  \"expiresInDays\": 7\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/url/shorten",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "url", "shorten"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Redirect to Original URL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/{{shortCode}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["{{shortCode}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get URL Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/url/stats/{{shortCode}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "url", "stats", "{{shortCode}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Short URLs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/url",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "url"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
